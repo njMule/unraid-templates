@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maintainer>
+  <Icon>https://raw.githubusercontent.com/njMule/njMule/main/branding/generated/njmule-512.png</Icon>
+  <Profile>Maintainer of njMule, a modern open-source eD2K and Kad file-sharing client compatible with eMule.</Profile>
+  <WebPage>https://njmule.github.io/njMule/</WebPage>
+  <DonateLink>https://buymeacoffee.com/scoppolap</DonateLink>
+  <DonateText>Support njMule development</DonateText>
+</Maintainer>

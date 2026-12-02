@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>njMule</Name>
+  <Repository>ghcr.io/njmule/njmule:latest</Repository>
+  <Registry>https://github.com/njMule/njMule/pkgs/container/njmule</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/njMule/njMule/discussions</Support>
+  <Project>https://njmule.github.io/njMule/</Project>
+  <ReadMe>https://njmule.github.io/njMule/docs/getting-started/install-docker</ReadMe>
+  <Overview>njMule (New Jack Mule) is a modern, open-source client for the eD2K and Kad file-sharing networks, compatible with eMule. Ships as a static Rust binary with a password-protected web interface and remote-control API.</Overview>
+  <Description>njMule (New Jack Mule) is a modern, open-source client for the eD2K and Kad 2 file-sharing networks, wire-compatible with eMule.&#xD;
+&#xD;
+Before starting the container for the first time, create a text file at /mnt/user/appdata/njmule/webui_password.txt containing your web interface password (at least 8 characters on the first line) and ensure /mnt/user/appdata/njmule is owned by 99:100 (nobody:users).&#xD;
+&#xD;
+Forward 4662/TCP and 4672/UDP on your router for a High ID. To reach the web interface through a hostname or reverse proxy, append --webui-host &lt;hostname&gt; (and --webui-proxy &lt;ip&gt;) in Post Arguments.</Description>
+  <Requires>Create /mnt/user/appdata/njmule/webui_password.txt (first line = web UI password, at least 8 characters) before starting the container.</Requires>
+  <Category>Downloaders: Network:Other</Category>
+  <WebUI>http://[IP]:[PORT:4711]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/njMule/unraid-templates/main/templates/njmule.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/njMule/njMule/main/branding/generated/njmule-512.png</Icon>
+  <ExtraParams>--user 99:100 --stop-timeout 30</ExtraParams>
+  <PostArgs>--webui-password-file /run/secrets/njmule_webui_password --webui-lan</PostArgs>
+  <DonateText>Support njMule development</DonateText>
+  <DonateLink>https://buymeacoffee.com/scoppolap</DonateLink>
+  <Config Name="Web Interface Port" Target="4711" Default="4711" Mode="tcp" Description="Web interface HTTP port." Type="Port" Display="always" Required="true" Mask="false">4711</Config>
+  <Config Name="eD2K TCP Port" Target="4662" Default="4662" Mode="tcp" Description="Incoming eD2K TCP port (forward on your router for High ID)." Type="Port" Display="always" Required="true" Mask="false">4662</Config>
+  <Config Name="eD2K and Kad UDP Port" Target="4672" Default="4672" Mode="udp" Description="Incoming eD2K and Kad UDP port (forward on your router for High ID)." Type="Port" Display="always" Required="true" Mask="false">4672</Config>
+  <Config Name="Appdata Directory" Target="/njmule" Default="/mnt/user/appdata/njmule" Mode="rw" Description="njMule profile, settings, temporary downloads and logs (must be writable by UID/GID 99:100)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/njmule</Config>
+  <Config Name="Completed Downloads" Target="/njmule/incoming" Default="/mnt/user/downloads/njmule" Mode="rw" Description="Folder for completed downloads (must be writable by UID/GID 99:100)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/downloads/njmule</Config>
+  <Config Name="Web UI Password File" Target="/run/secrets/njmule_webui_password" Default="/mnt/user/appdata/njmule/webui_password.txt" Mode="ro" Description="File whose first line is the web interface password (at least 8 characters)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/njmule/webui_password.txt</Config>
+</Container>
